@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tahajjud App++</title>
+<title>Ghaith App</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#090e1b;--card:#151e30;--purple:#c7a8ff;--muted:#98a5bc;--border:#293650}
@@ -25,7 +25,6 @@ input,select{width:100%;padding:13px;border-radius:12px;background:#1d2940;color
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .prayer{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid #293650}
 .prayer:last-child{border:0}
-.active{color:var(--purple);font-weight:bold}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:#101829ee;backdrop-filter:blur(20px);border-top:1px solid #293650;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));z-index:10}
 .tabs button{background:transparent;color:#9eabc4;padding:8px 10px;font-size:12px}
 .tabs button.sel{color:var(--purple)}
@@ -42,15 +41,13 @@ input,select{width:100%;padding:13px;border-radius:12px;background:#1d2940;color
 
 <header>
 <div style="font-size:38px">🌙</div>
-<h1>Tahajjud App++</h1>
+<h1>Ghaith App</h1>
 <p>Find peace in the night</p>
 </header>
 
 <main>
 
-<!-- HOME -->
 <section id="home" class="page show">
-
 <div class="card center">
 <div class="muted">LAST THIRD OF THE NIGHT</div>
 <div id="thirdStart" style="font-size:22px;margin-top:12px">--:--</div>
@@ -78,23 +75,19 @@ input,select{width:100%;padding:13px;border-radius:12px;background:#1d2940;color
 </div>
 </section>
 
-<!-- QIBLA -->
 <section id="qibla" class="page">
 <div class="card center">
 <h2>🧭 Qibla</h2>
 <p class="muted">Find the direction to the Kaaba</p>
-<div class="compass">
-<div id="arrow" class="arrow">↑</div>
-</div>
+<div class="compass"><div id="arrow" class="arrow">↑</div></div>
 <div class="big" id="qiblaDeg">--°</div>
 <p id="qiblaMsg" class="muted">Allow location access to calculate Qibla.</p>
 <button class="full" onclick="getQibla()">Find Qibla</button>
 <button class="secondary full" onclick="enableCompass()">Enable compass</button>
-<p class="note">Compass orientation is device-dependent. Keep the phone flat and calibrate if necessary.</p>
+<p class="note">Compass orientation is device-dependent. Keep the phone flat.</p>
 </div>
 </section>
 
-<!-- DHIKR -->
 <section id="dhikr" class="page">
 <div class="card center">
 <h2>📿 Dhikr counter</h2>
@@ -118,7 +111,6 @@ input,select{width:100%;padding:13px;border-radius:12px;background:#1d2940;color
 </div>
 </section>
 
-<!-- DUAS -->
 <section id="duas" class="page">
 <div class="card">
 <h2>🤲 Night duas</h2>
@@ -139,7 +131,6 @@ input,select{width:100%;padding:13px;border-radius:12px;background:#1d2940;color
 </div>
 </section>
 
-<!-- SETTINGS -->
 <section id="settings" class="page">
 <div class="card">
 <h2>⚙️ Settings</h2>
@@ -157,12 +148,12 @@ input,select{width:100%;padding:13px;border-radius:12px;background:#1d2940;color
 <h3>⏰ Reminder</h3>
 <p class="muted">Send a reminder notification right now.</p>
 <button class="full" onclick="remind()">Test reminder</button>
-<p class="note">Web notifications may require the website to be installed and permission granted. This button sends a notification immediately, not a scheduled alarm.</p>
+<p class="note">Web notifications may require the website to be installed and permission granted.</p>
 </div>
-<div class="card">
+<div class="card center">
 <h3>About</h3>
-<p>Tahajjud App++ V2</p>
-<p class="muted">A simple night worship companion.</p>
+<p>Ghaith App</p>
+<p class="muted">Made with ❤️</p>
 </div>
 </section>
 
@@ -213,8 +204,7 @@ async function loadTimes(){
   let data=await res.json();
   if(data.code!==200)throw Error();
   displayTimes(data.data.timings);
-  let date=data.data.date.readable;
-  document.getElementById('nightStatus').textContent='Prayer schedule for '+city+' • '+date;
+  document.getElementById('nightStatus').textContent='Prayer schedule for '+city+' • '+data.data.date.readable;
  }catch(e){
   alert('Could not load prayer times. Check your internet connection and city.');
  }
@@ -243,9 +233,7 @@ function calculateThird(ishaStr,fajrStr){
  isha.setHours(ih,im,0,0);
  fajr.setHours(fh,fm,0,0);
  if(fajr<=isha)fajr.setDate(fajr.getDate()+1);
- if(now<isha){
-  // If Isha is still ahead, use tonight's schedule.
- }else if(now>fajr){
+ if(now>fajr){
   isha.setDate(isha.getDate()-1);
   fajr.setDate(fajr.getDate()+1);
  }
@@ -327,7 +315,7 @@ async function remind(){
  if(!('Notification' in window))return alert('Notifications not supported');
  let p=await Notification.requestPermission();
  if(p==='granted'){
-  new Notification('Tahajjud App++ 🌙',{body:'Remember Allah and make dua.'});
+  new Notification('Ghaith App 🌙',{body:'Remember Allah and make dua.'});
  }else alert('Notifications not allowed');
 }
 </script>
