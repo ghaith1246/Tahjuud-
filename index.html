@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ghaith App</title>
+<title>تطبيق غيث</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#090e1b;--card:#151e30;--purple:#c7a8ff;--muted:#98a5bc;--border:#293650}
@@ -16,14 +16,14 @@ main{max-width:480px;margin:auto;padding:15px 16px 100px}
 .card{background:linear-gradient(145deg,#172238,#101829);border:1px solid var(--border);border-radius:23px;padding:20px;margin:14px 0}
 .muted{color:var(--muted);font-size:14px}
 .center{text-align:center}
-.big{font-size:38px;font-weight:700;color:var(--purple);margin:18px 0}
+.big{font-size:38px;font-weight:700;color:var(--purple);margin:18px 0;direction:ltr}
 button{border:0;border-radius:15px;background:var(--purple);color:#171023;padding:14px;font-weight:700;font-size:15px;cursor:pointer}
 button:active{transform:scale(.97)}
 .secondary{background:#27344c;color:#fff}
 .full{width:100%;margin-top:10px}
-input,select{width:100%;padding:13px;border-radius:12px;background:#1d2940;color:white;border:1px solid #35435c;margin-top:8px;font-size:16px}
+input,select{width:100%;padding:13px;border-radius:12px;background:#1d2940;color:white;border:1px solid #35435c;margin-top:8px;font-size:16px;text-align:right}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.prayer{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid #293650}
+.prayer{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid #293650;direction:rtl}
 .prayer:last-child{border:0}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:#101829ee;backdrop-filter:blur(20px);border-top:1px solid #293650;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));z-index:10}
 .tabs button{background:transparent;color:#9eabc4;padding:8px 10px;font-size:12px}
@@ -41,130 +41,130 @@ input,select{width:100%;padding:13px;border-radius:12px;background:#1d2940;color
 
 <header>
 <div style="font-size:38px">🌙</div>
-<h1>Ghaith App</h1>
-<p>Find peace in the night</p>
+<h1>تطبيق غيث</h1>
+<p>السكينة والطمأنينة في جوف الليل</p>
 </header>
 
 <main>
 
 <section id="home" class="page show">
 <div class="card center">
-<div class="muted">LAST THIRD OF THE NIGHT</div>
-<div id="thirdStart" style="font-size:22px;margin-top:12px">--:--</div>
-<div class="muted" style="margin-top:18px">Countdown</div>
+<div class="muted">الثلث الأخير من الليل</div>
+<div id="thirdStart" style="font-size:22px;margin-top:12px" dir="ltr">--:--</div>
+<div class="muted" style="margin-top:18px">الوقت المتبقي</div>
 <div class="big" id="countdown">--:--:--</div>
-<div id="nightStatus" class="muted">Load prayer times to begin</div>
+<div id="nightStatus" class="muted">حمّل مواقيت الصلاة للبدء</div>
 </div>
 
 <div class="card">
-<h3>📍 Location</h3>
-<input id="city" placeholder="City (e.g. Riyadh)" value="Riyadh">
-<button class="full" onclick="loadTimes()">Get prayer times</button>
-<button class="secondary full" onclick="useLocation()">Use my location</button>
+<h3>📍 الموقع</h3>
+<input id="city" placeholder="المدينة (مثال: الرياض)" value="Riyadh">
+<button class="full" onclick="loadTimes()">عرض مواقيت الصلاة</button>
+<button class="secondary full" onclick="useLocation()">استخدم موقعي الحالي</button>
 </div>
 
 <div class="card">
-<h3>🕌 Today's prayers</h3>
-<div id="prayers" class="muted">Load prayer times to see today's schedule.</div>
+<h3>🕌 صلوات اليوم</h3>
+<div id="prayers" class="muted">حمّل مواقيت الصلاة لعرض جدول اليوم.</div>
 </div>
 
 <div class="card">
-<h3>🤲 Night intention</h3>
+<h3>🤲 نية قيام الليل</h3>
 <div class="dua">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ</div>
-<p class="center muted">O Allah, help me remember You, thank You, and worship You well.</p>
+<p class="center muted">اللهم أعني على ذكرك وشكرك وحسن عبادتك.</p>
 </div>
 </section>
 
 <section id="qibla" class="page">
 <div class="card center">
-<h2>🧭 Qibla</h2>
-<p class="muted">Find the direction to the Kaaba</p>
+<h2>🧭 القبلة</h2>
+<p class="muted">اعرف اتجاه الكعبة المشرفة</p>
 <div class="compass"><div id="arrow" class="arrow">↑</div></div>
 <div class="big" id="qiblaDeg">--°</div>
-<p id="qiblaMsg" class="muted">Allow location access to calculate Qibla.</p>
-<button class="full" onclick="getQibla()">Find Qibla</button>
-<button class="secondary full" onclick="enableCompass()">Enable compass</button>
-<p class="note">Compass orientation is device-dependent. Keep the phone flat.</p>
+<p id="qiblaMsg" class="muted">اسمح بالوصول إلى موقعك لحساب اتجاه القبلة.</p>
+<button class="full" onclick="getQibla()">تحديد اتجاه القبلة</button>
+<button class="secondary full" onclick="enableCompass()">تفعيل البوصلة</button>
+<p class="note">قد يختلف اتجاه البوصلة حسب الجهاز. أبقِ الهاتف مستوياً.</p>
 </div>
 </section>
 
 <section id="dhikr" class="page">
 <div class="card center">
-<h2>📿 Dhikr counter</h2>
+<h2>📿 عداد الأذكار</h2>
 <div id="count" class="count">0</div>
-<button style="width:160px;height:160px;border-radius:50%;font-size:23px" onclick="addDhikr()">TAP</button>
+<button style="width:160px;height:160px;border-radius:50%;font-size:23px" onclick="addDhikr()">تسبيح</button>
 <div class="grid" style="margin-top:20px">
-<button class="secondary" onclick="resetDhikr()">Reset</button>
+<button class="secondary" onclick="resetDhikr()">إعادة ضبط</button>
 <button class="secondary" onclick="minusDhikr()">-1</button>
 </div>
 </div>
 <div class="card">
-<h3>Suggested dhikr</h3>
+<h3>أذكار مقترحة</h3>
 <div class="dua">سُبْحَانَ اللَّهِ</div>
-<p class="center muted">Subhan Allah</p>
+<p class="center muted">سبحان الله</p>
 <hr style="border-color:var(--border)">
 <div class="dua">الْحَمْدُ لِلَّهِ</div>
-<p class="center muted">Alhamdulillah</p>
+<p class="center muted">الحمد لله</p>
 <hr style="border-color:var(--border)">
 <div class="dua">اللَّهُ أَكْبَرُ</div>
-<p class="center muted">Allahu Akbar</p>
+<p class="center muted">الله أكبر</p>
 </div>
 </section>
 
 <section id="duas" class="page">
 <div class="card">
-<h2>🤲 Night duas</h2>
+<h2>🤲 أدعية الليل</h2>
 <div class="dua">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div>
-<p class="center muted">O Allah, You are Pardoning and love pardon, so pardon me.</p>
+<p class="center muted">اللهم إنك عفو تحب العفو فاعف عني.</p>
 </div>
 <div class="card">
 <div class="dua">رَبِّ اغْفِرْ لِي وَارْحَمْنِي</div>
-<p class="center muted">My Lord, forgive me and have mercy on me.</p>
+<p class="center muted">ربي اغفر لي وارحمني.</p>
 </div>
 <div class="card">
 <div class="dua">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
-<p class="center muted">Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.</p>
+<p class="center muted">ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.</p>
 </div>
 <div class="card">
 <div class="dua">اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي</div>
-<p class="center muted">O Allah, guide me and make me steadfast.</p>
+<p class="center muted">اللهم اهدني وسددني.</p>
 </div>
 </section>
 
 <section id="settings" class="page">
 <div class="card">
-<h2>⚙️ Settings</h2>
-<p class="muted">Prayer calculation method</p>
+<h2>⚙️ الإعدادات</h2>
+<p class="muted">طريقة حساب مواقيت الصلاة</p>
 <select id="method">
-<option value="4">Umm al-Qura (Saudi Arabia)</option>
-<option value="2">ISNA</option>
-<option value="3">Muslim World League</option>
-<option value="5">Egyptian</option>
-<option value="1">University of Karachi</option>
+<option value="4">أم القرى (السعودية)</option>
+<option value="2">الجمعية الإسلامية لأمريكا الشمالية</option>
+<option value="3">رابطة العالم الإسلامي</option>
+<option value="5">الهيئة المصرية العامة للمساحة</option>
+<option value="1">جامعة كراتشي</option>
 </select>
-<button class="full" onclick="loadTimes()">Update prayer times</button>
+<button class="full" onclick="loadTimes()">تحديث مواقيت الصلاة</button>
 </div>
 <div class="card">
-<h3>⏰ Reminder</h3>
-<p class="muted">Send a reminder notification right now.</p>
-<button class="full" onclick="remind()">Test reminder</button>
-<p class="note">Web notifications may require the website to be installed and permission granted.</p>
+<h3>⏰ التذكيرات</h3>
+<p class="muted">إرسال إشعار تذكيري الآن.</p>
+<button class="full" onclick="remind()">تجربة الإشعار</button>
+<p class="note">قد تتطلب إشعارات الموقع تثبيته ومنح الإذن.</p>
 </div>
 <div class="card center">
-<h3>About</h3>
-<p>Ghaith App</p>
-<p class="muted">Made with ❤️</p>
+<h3>حول التطبيق</h3>
+<p>تطبيق غيث</p>
+<p class="muted">صُنع بكل ❤️</p>
 </div>
 </section>
 
 </main>
 
 <nav class="tabs">
-<button class="sel" onclick="tab('home',this)">🏠<br>Home</button>
-<button onclick="tab('qibla',this)">🧭<br>Qibla</button>
-<button onclick="tab('dhikr',this)">📿<br>Dhikr</button>
-<button onclick="tab('duas',this)">🤲<br>Duas</button>
-<button onclick="tab('settings',this)">⚙️<br>Settings</button>
+<button class="sel" onclick="tab('home',this)">🏠<br>الرئيسية</button>
+<button onclick="tab('qibla',this)">🧭<br>القبلة</button>
+<button onclick="tab('dhikr',this)">📿<br>الأذكار</button>
+<button onclick="tab('duas',this)">🤲<br>الأدعية</button>
+<button onclick="tab('settings',this)">⚙️<br>الإعدادات</button>
 </nav>
 
 <script>
@@ -197,28 +197,34 @@ function minusDhikr(){
 async function loadTimes(){
  let city=document.getElementById('city').value.trim();
  let method=document.getElementById('method').value;
- if(!city)return alert('Enter a city');
+ if(!city)return alert('أدخل اسم المدينة');
  try{
   let url='https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country=&method='+method;
   let res=await fetch(url);
   let data=await res.json();
   if(data.code!==200)throw Error();
   displayTimes(data.data.timings);
-  document.getElementById('nightStatus').textContent='Prayer schedule for '+city+' • '+data.data.date.readable;
+  document.getElementById('nightStatus').textContent='مواقيت الصلاة في '+city+' • '+data.data.date.readable;
  }catch(e){
-  alert('Could not load prayer times. Check your internet connection and city.');
+  alert('تعذر تحميل مواقيت الصلاة. تحقق من الإنترنت واسم المدينة.');
  }
 }
 
 function displayTimes(t){
  prayerData=t;
- const names=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+ const names=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
  const box=document.getElementById('prayers');
  box.innerHTML='';
- names.forEach(n=>{
+ names.forEach(([n,ar])=>{
   let row=document.createElement('div');
   row.className='prayer';
-  row.innerHTML='<span>'+n+'</span><span>'+t[n]+'</span>';
+  let name=document.createElement('span');
+  name.textContent=ar;
+  let time=document.createElement('span');
+  time.textContent=t[n];
+  time.dir='ltr';
+  row.appendChild(name);
+  row.appendChild(time);
   box.appendChild(row);
  });
  calculateThird(t.Isha,t.Fajr);
@@ -238,7 +244,7 @@ function calculateThird(ishaStr,fajrStr){
   fajr.setDate(fajr.getDate()+1);
  }
  lastThird=new Date(fajr-(fajr-isha)/3);
- document.getElementById('thirdStart').textContent=lastThird.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('thirdStart').textContent=lastThird.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
  tick();
 }
 
@@ -247,7 +253,7 @@ function tick(){
  let d=lastThird-new Date();
  if(d<=0){
   document.getElementById('countdown').textContent='00:00:00';
-  document.getElementById('nightStatus').textContent='The last third has started 🌙';
+  document.getElementById('nightStatus').textContent='بدأ الثلث الأخير من الليل 🌙';
   return;
  }
  let h=Math.floor(d/3600000);
@@ -258,7 +264,7 @@ function tick(){
 setInterval(tick,1000);
 
 function useLocation(){
- if(!navigator.geolocation)return alert('Location is not supported');
+ if(!navigator.geolocation)return alert('خدمة الموقع غير مدعومة');
  navigator.geolocation.getCurrentPosition(async pos=>{
   lat=pos.coords.latitude;lon=pos.coords.longitude;
   try{
@@ -267,16 +273,17 @@ function useLocation(){
    let res=await fetch(url);
    let data=await res.json();
    displayTimes(data.data.timings);
-   document.getElementById('city').value='My location';
-  }catch(e){alert('Could not get prayer times')}
- },()=>alert('Location permission denied'));
+   document.getElementById('city').value='موقعي الحالي';
+   document.getElementById('nightStatus').textContent='تم تحميل مواقيت الصلاة لموقعك';
+  }catch(e){alert('تعذر الحصول على مواقيت الصلاة')}
+ },()=>alert('تم رفض إذن الوصول إلى الموقع'));
 }
 
 function getQibla(){
  navigator.geolocation.getCurrentPosition(pos=>{
   lat=pos.coords.latitude;lon=pos.coords.longitude;
   calculateQibla(lat,lon);
- },()=>alert('Allow location to find Qibla'));
+ },()=>alert('اسمح بالوصول إلى موقعك لتحديد القبلة'));
 }
 
 function calculateQibla(lat,lon){
@@ -288,7 +295,7 @@ function calculateQibla(lat,lon){
  let x=Math.cos(phi)*Math.tan(kaabaLat)-Math.sin(phi)*Math.cos(kaabaLon-lambda);
  qiblaBearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
  document.getElementById('qiblaDeg').textContent=Math.round(qiblaBearing)+'°';
- document.getElementById('qiblaMsg').textContent='Direction from north: '+Math.round(qiblaBearing)+'°';
+ document.getElementById('qiblaMsg').textContent='الاتجاه من الشمال: '+Math.round(qiblaBearing)+'°';
  updateArrow(0);
 }
 
@@ -300,23 +307,23 @@ async function enableCompass(){
  try{
   if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
    let permission=await DeviceOrientationEvent.requestPermission();
-   if(permission!=='granted')return alert('Compass permission denied');
+   if(permission!=='granted')return alert('تم رفض إذن البوصلة');
   }
   window.addEventListener('deviceorientation',e=>{
    let heading=e.webkitCompassHeading;
    if(heading==null&&e.alpha!=null)heading=360-e.alpha;
    if(heading!=null)updateArrow(heading);
   },true);
-  alert('Compass enabled');
- }catch(e){alert('Compass unavailable. Try HTTPS in Safari.')}
+  alert('تم تفعيل البوصلة');
+ }catch(e){alert('البوصلة غير متاحة. جرّب فتح الموقع عبر HTTPS في سفاري.')}
 }
 
 async function remind(){
- if(!('Notification' in window))return alert('Notifications not supported');
+ if(!('Notification' in window))return alert('الإشعارات غير مدعومة');
  let p=await Notification.requestPermission();
  if(p==='granted'){
-  new Notification('Ghaith App 🌙',{body:'Remember Allah and make dua.'});
- }else alert('Notifications not allowed');
+  new Notification('تطبيق غيث 🌙',{body:'لا تنس ذكر الله والدعاء.'});
+ }else alert('الإشعارات غير مسموحة');
 }
 </script>
 </body>
