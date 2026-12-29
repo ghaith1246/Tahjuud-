@@ -1,0 +1,16 @@
+{
+  "name": "Ghaith App",
+  "short_name": "Ghaith",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090e1b",
+  "theme_color": "#090e1b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
